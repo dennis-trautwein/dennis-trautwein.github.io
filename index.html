@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dennis Trautwein · Numerical Analysis of PDEs</title>
+  <meta name="description" content="Dennis Trautwein works on the modelling, analysis and numerical approximation of partial differential equations: phase-field models in biology, structure-preserving methods for two-phase flow, and viscoelastic fluids.">
+  <meta name="author" content="Dennis Trautwein">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232F4B7C'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='14' fill='white' text-anchor='middle'%3EDT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-name" href="#top">Dennis Trautwein</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#funding">Funding &amp; awards</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" id="top">
+    <div class="hero-text">
+      <img class="portrait" src="images/photo-klein-square.jpg" alt="Portrait of Dennis Trautwein" width="112" height="112">
+      <h1>Dennis Trautwein</h1>
+      <p class="tagline">I develop and analyse numerical methods for partial differential equations, with a focus on phase-field models, two-phase flow and viscoelastic fluids.</p>
+
+      <dl class="positions">
+        <div>
+          <dt>Since October 2026</dt>
+          <dd>Interim Professor of Numerical Mathematics (W2), FAU Erlangen-Nürnberg</dd>
+        </div>
+      </dl>
+
+      <ul class="profile-links">
+        <li><a href="mailto:dennis.trautwein@ur.de">Email</a></li>
+        <li><a href="https://scholar.google.de/citations?user=MgSwDcoAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0009-0000-5136-4566">ORCID</a></li>
+        <li><a href="https://arxiv.org/a/trautwein_d_1">arXiv</a></li>
+        <li><a href="https://www.linkedin.com/in/trautwein-dennis/">LinkedIn</a></li>
+      </ul>
+    </div>
+    <figure class="hero-figure">
+      <canvas id="ch-canvas" width="128" height="128" role="img"
+              aria-label="Animated simulation of phase separation: two phases separate from a noisy mixture and slowly coarsen into larger domains."></canvas>
+      <figcaption>
+        Spinodal decomposition governed by the Cahn–Hilliard equation, computed in your browser.
+        <span class="ch-status"><span id="ch-time">t = 0</span>
+        <button type="button" id="ch-restart" class="text-button">Run again</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section wrap" id="news" aria-labelledby="news-h">
+    <h2 id="news-h">News</h2>
+    <div class="section-body">
+      <ul class="dated-list">
+        <li><span class="date">Apr 2027</span> Start of my two-year research project funded by the DFG Walter Benjamin Programme, in collaboration with <a href="https://www.math.cit.tum.de/math/forschung/gruppen/numerical-analysis/">Barbara Wohlmuth</a> (TU Munich), <a href="https://pefarrell.org/">Patrick E. Farrell</a> and <a href="https://people.maths.ox.ac.uk/suli/">Endre Süli</a> (University of Oxford).</li>
+        
+        <li><span class="date">Dec 2026</span> 2nd place in the student evaluation for my lecture <a href="#teaching">Numerics I</a> at FAU Erlangen-Nürnberg (score 1.57, 1 = best), among compulsory and elective compulsory courses with 20–39 questionnaires in Mathematics and Data Science.</li>
+        <li><span class="date">Oct 2026</span> Started as <a href="https://www.math.fau.de/angewandte-mathematik-1/">Interim Professor of Numerical Mathematics (W2)</a>, Chair of Applied Mathematics (Modelling and Numerics), FAU Erlangen-Nürnberg.</li>
+        
+        <li><span class="date">Jul 2026</span> Teaching Award ("Preis für gute Lehre") of the Faculty of Mathematics, University of Regensburg.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap" id="research" aria-labelledby="research-h">
+    <h2 id="research-h">Research</h2>
+    <div class="section-body">
+      <p class="lead">My work combines mathematical modelling, analysis and numerics for partial differential equations from physics and biology. A common thread is structure preservation: discrete schemes should inherit the energy laws and physical constraints of the continuous model, so that stability and convergence can be proved and simulations remain physically consistent.</p>
+      
+      <article class="theme" id="theme-bio">
+        <div class="theme-figures">
+          <figure>
+            <img src="images/research-tumour.png" alt="Simulated tumour in three dimensions: a red body with six rounded fingers growing outwards." loading="lazy" width="832" height="624">
+            <figcaption>Tumour growing fingers towards nutrients (3D). H.&nbsp;Garcke and D.&nbsp;Trautwein (2022), detail of Fig.&nbsp;6, <a href="https://arxiv.org/abs/2108.01507">arXiv:2108.01507</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>.</figcaption>
+          </figure>
+          <figure>
+            <img class="uncropped" src="images/research-membrane.png" alt="Simulated membrane as a curved surface with winding ridges and valleys." loading="lazy" width="396" height="435">
+            <figcaption>Height of a biomembrane during pattern formation. P.&nbsp;Knopf, A.&nbsp;Pešić and D.&nbsp;Trautwein (2025), one panel of Fig.&nbsp;3, <a href="https://arxiv.org/abs/2511.21230">arXiv:2511.21230</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC&nbsp;BY-NC-ND&nbsp;4.0</a>.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>Phase-field models in biology</h3>
+          <p>Diffuse-interface models describe tumours and biomembranes as evolving phases coupled to chemistry and mechanics. I derive thermodynamically consistent models, often as gradient flows, and prove existence of weak solutions via convergent finite element approximations. A further focus is pattern formation in biomembranes.</p>
+          <p class="key-papers" data-keys="GKT_2022_viscoelastic GT_2023_DCDS KPT_2025 trautwein_thesis_2024">Key papers: <a href="#pub-trautwein_thesis_2024" title="Viscoelastic Phase-Field Models for Tumour Growth: Modelling, Analysis and Numerics">[1]</a>, <a href="#pub-GKT_2022_viscoelastic" title="Viscoelastic Cahn–Hilliard models for tumour growth">[3]</a>, <a href="#pub-GT_2023_DCDS" title="Approximation and existence of a viscoelastic phase-field model for tumour growth in two and three dimensions">[4]</a>, <a href="#pub-KPT_2025" title="Curvature-driven pattern formation in biomembranes: A gradient flow approach">[11]</a></p>
+        </div>
+      </article>
+
+      <article class="theme" id="theme-twophase">
+        <div class="theme-figures">
+          <figure>
+            <img src="images/research-twophase.png" alt="Triangulated surface of a rising bubble in three dimensions, rounded at the top and flattened at the bottom." loading="lazy" width="832" height="624">
+            <figcaption>Interface mesh of a rising bubble (3D). Ongoing work with H.&nbsp;Garcke.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>Structure-preserving methods for two-phase flow</h3>
+          <p>Incompressible two-phase flows can be described by sharp interfaces or by diffuse, Cahn–Hilliard-type models. Both carry an energy law, volume conservation and geometric structure. I construct efficient and accurate parametric and phase-field finite element methods that keep these properties at the discrete level.</p>
+          <p class="key-papers" data-keys="GTZ_2025_Lagrange GNT_2024 BT_2026_CHNS enumath2025">Key papers: <a href="#pub-GNT_2024" title="Parametric finite element approximation of two-phase Navier–Stokes flow with viscoelasticity">[7]</a>, <a href="#pub-GTZ_2025_Lagrange" title="Structure-preserving parametric finite element methods for two-phase Stokes flow based on Lagrange multiplier approaches">[8]</a>, <a href="#pub-enumath2025" title="Review of thermodynamic structures and structure-preserving discretisations of Cahn–Hilliard-type models">[10]</a>, <a href="#pub-BT_2026_CHNS" title="Energy-stable discretisations for viscoelastic Cahn–Hilliard–Navier–Stokes models with unmatched densities and coupled elastic energies">[12]</a></p>
+        </div>
+      </article>
+
+      <article class="theme" id="theme-visco">
+        <div class="theme-figures">
+          <figure>
+            <a class="crop crop-bubble" href="images/research-bubble.png"><img src="images/research-bubble.png" alt="Streamlines around a rising bubble in a viscoelastic fluid; the bubble ends in a pointed tail. Opens the full panel." loading="lazy" width="431" height="914"></a>
+            <figcaption>Rising bubble in a viscoelastic fluid: speed and streamlines. H.&nbsp;Garcke, R.&nbsp;Nürnberg and D.&nbsp;Trautwein (2024), <a href="images/research-bubble.png">panel</a> of Fig.&nbsp;21, <a href="https://arxiv.org/abs/2406.13566">arXiv:2406.13566</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC&nbsp;BY-NC-ND&nbsp;4.0</a>.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>Viscoelastic fluids</h3>
+          <p>Polymeric fluids are modelled by coupling the Navier–Stokes equations to an evolution equation for the elastic stress. Their nonlinear structure makes rigorous numerical analysis challenging. I design energy-stable discretisations and prove their convergence, aiming at robust simulations in two and three dimensions and a better understanding of the high Weissenberg number problem.</p>
+          <p class="key-papers" data-keys="ST_2025 LT_2022 T_2024_Enumath">Key papers: <a href="#pub-LT_2022" title="On a diffuse interface model for incompressible viscoelastic two-phase flows">[5]</a>, <a href="#pub-T_2024_Enumath" title="On energy-dissipative finite element approximations for rate-type viscoelastic fluids with stress diffusion">[6]</a>, <a href="#pub-ST_2025" title="Convergent numerical schemes for the viscoelastic Giesekus model in two dimensions">[9]</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="publications" aria-labelledby="pubs-h">
+    <h2 id="pubs-h">Publications</h2>
+    <div class="section-body">
+      <div class="pub-filter" role="group" aria-label="Filter publications by research theme">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="bio" aria-pressed="false">Biology</button>
+        <button type="button" data-filter="twophase" aria-pressed="false">Two-phase flow</button>
+        <button type="button" data-filter="visco" aria-pressed="false">Viscoelastic fluids</button>
+      </div>
+      <!-- Dieser Block wird von make_pubs.py aus own-bib.bib erzeugt. Nicht von Hand bearbeiten. -->
+      <!-- PUBLICATIONS:START -->
+<p class="pub-count" aria-live="polite"><span id="pub-shown">12</span> of 12 shown</p>
+<section class="pub-group" data-group="preprint">
+  <h3>Preprints</h3>
+  <ol class="pub-list">
+    <li class="pub" id="pub-BT_2026_CHNS" data-themes="twophase visco">
+      <span class="pub-num">[12]</span>
+      <p class="pub-title">Energy-stable discretisations for viscoelastic Cahn–Hilliard–Navier–Stokes models with unmatched densities and coupled elastic energies</p>
+      <p class="pub-authors">A. Brunk and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue">Submitted, 2026</p>
+      <p class="pub-meta"><a class="pub-link" href="https://arxiv.org/abs/2612.43884">arXiv:2612.43884</a><span class="pub-themes" title="Research themes">Two-phase flow, Viscoelastic fluids</span></p>
+    </li>
+  </ol>
+</section>
+<section class="pub-group" data-group="refereed">
+  <h3>Refereed articles</h3>
+  <ol class="pub-list">
+    <li class="pub" id="pub-KPT_2025" data-themes="bio">
+      <span class="pub-num">[11]</span>
+      <p class="pub-title">Curvature-driven pattern formation in biomembranes: A gradient flow approach</p>
+      <p class="pub-authors">P. Knopf, A. Pešić, and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue"><em>Mathematical Models and Methods in Applied Sciences</em>, to appear</p>
+      <p class="pub-meta"><a class="pub-link" href="https://arxiv.org/abs/2511.21230">arXiv:2511.21230</a><span class="pub-themes" title="Research themes">Phase-field models in biology</span></p>
+    </li>
+    <li class="pub" id="pub-enumath2025" data-themes="twophase">
+      <span class="pub-num">[10]</span>
+      <p class="pub-title">Review of thermodynamic structures and structure-preserving discretisations of Cahn–Hilliard-type models</p>
+      <p class="pub-authors">A. Brunk, M. ten Eikelder, M. Fritz, D. Höhn, and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue">In: <em>Numerical Mathematics and Advanced Applications ENUMATH 2025</em>, to appear</p>
+      <p class="pub-meta"><a class="pub-link" href="https://arxiv.org/abs/2602.08791">arXiv:2602.08791</a><span class="pub-themes" title="Research themes">Two-phase flow</span></p>
+    </li>
+    <li class="pub" id="pub-ST_2025" data-themes="visco">
+      <span class="pub-num">[9]</span>
+      <p class="pub-title">Convergent numerical schemes for the viscoelastic Giesekus model in two dimensions</p>
+      <p class="pub-authors">E. Süli and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue"><em>ESAIM: Mathematical Modelling and Numerical Analysis</em> <b>60</b>(6):3285–3329, 2026</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.1051/m2an/2026095">DOI</a><a class="pub-link" href="https://arxiv.org/abs/2512.22831">arXiv:2512.22831</a><span class="pub-themes" title="Research themes">Viscoelastic fluids</span></p>
+    </li>
+    <li class="pub" id="pub-GTZ_2025_Lagrange" data-themes="twophase">
+      <span class="pub-num">[8]</span>
+      <p class="pub-title">Structure-preserving parametric finite element methods for two-phase Stokes flow based on Lagrange multiplier approaches</p>
+      <p class="pub-authors">H. Garcke, <strong class="me">D. Trautwein</strong>, and G. Zhang</p>
+      <p class="pub-venue"><em>Journal of Computational Physics</em> <b>560</b>:114922, 2026</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.1016/j.jcp.2026.114922">DOI</a><a class="pub-link" href="https://arxiv.org/abs/2508.12326">arXiv:2508.12326</a><span class="pub-themes" title="Research themes">Two-phase flow</span></p>
+    </li>
+    <li class="pub" id="pub-GNT_2024" data-themes="twophase visco">
+      <span class="pub-num">[7]</span>
+      <p class="pub-title">Parametric finite element approximation of two-phase Navier–Stokes flow with viscoelasticity</p>
+      <p class="pub-authors">H. Garcke, R. Nürnberg, and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue"><em>IMA Journal of Numerical Analysis</em> <b>46</b>(1):149–204, 2026</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.1093/imanum/drae103">DOI</a><a class="pub-link" href="https://arxiv.org/abs/2406.13566">arXiv:2406.13566</a><span class="pub-themes" title="Research themes">Two-phase flow, Viscoelastic fluids</span></p>
+    </li>
+    <li class="pub" id="pub-T_2024_Enumath" data-themes="visco">
+      <span class="pub-num">[6]</span>
+      <p class="pub-title">On energy-dissipative finite element approximations for rate-type viscoelastic fluids with stress diffusion</p>
+      <p class="pub-authors"><strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue">In: <em>Numerical Mathematics and Advanced Applications ENUMATH 2023, Volume 2</em>, Lecture Notes in Computational Science and Engineering 154, 420–429, 2025</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.1007/978-3-031-86169-7_43">DOI</a><a class="pub-link" href="https://arxiv.org/abs/2406.13525">arXiv:2406.13525</a><span class="pub-themes" title="Research themes">Viscoelastic fluids</span></p>
+    </li>
+    <li class="pub" id="pub-LT_2022" data-themes="twophase visco">
+      <span class="pub-num">[5]</span>
+      <p class="pub-title">On a diffuse interface model for incompressible viscoelastic two-phase flows</p>
+      <p class="pub-authors">Y. Liu and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue"><em>Journal of Nonlinear Science</em> <b>35</b>(1):12, 2025</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.1007/s00332-024-10103-w">DOI</a><a class="pub-link" href="https://arxiv.org/abs/2212.13507">arXiv:2212.13507</a><span class="pub-themes" title="Research themes">Two-phase flow, Viscoelastic fluids</span></p>
+    </li>
+    <li class="pub" id="pub-GT_2023_DCDS" data-themes="bio visco">
+      <span class="pub-num">[4]</span>
+      <p class="pub-title">Approximation and existence of a viscoelastic phase-field model for tumour growth in two and three dimensions</p>
+      <p class="pub-authors">H. Garcke and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue"><em>Discrete and Continuous Dynamical Systems – Series S</em> <b>17</b>(1):221–284, 2024</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.3934/dcdss.2023181">DOI</a><a class="pub-link" href="https://arxiv.org/abs/2305.14915">arXiv:2305.14915</a><span class="pub-themes" title="Research themes">Phase-field models in biology, Viscoelastic fluids</span></p>
+    </li>
+    <li class="pub" id="pub-GKT_2022_viscoelastic" data-themes="bio visco">
+      <span class="pub-num">[3]</span>
+      <p class="pub-title">Viscoelastic Cahn–Hilliard models for tumour growth</p>
+      <p class="pub-authors">H. Garcke, B. Kovács, and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue"><em>Mathematical Models and Methods in Applied Sciences</em> <b>32</b>(13):2673–2758, 2022</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.1142/S0218202522500634">DOI</a><a class="pub-link" href="https://arxiv.org/abs/2204.04147">arXiv:2204.04147</a><span class="pub-themes" title="Research themes">Phase-field models in biology, Viscoelastic fluids</span></p>
+    </li>
+    <li class="pub" id="pub-trautwein_2021" data-themes="bio">
+      <span class="pub-num">[2]</span>
+      <p class="pub-title">Numerical analysis for a Cahn–Hilliard system modelling tumour growth with chemotaxis and active transport</p>
+      <p class="pub-authors">H. Garcke and <strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue"><em>Journal of Numerical Mathematics</em> <b>30</b>(4):295–324, 2022</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.1515/jnma-2021-0094">DOI</a><a class="pub-link" href="https://arxiv.org/abs/2108.01507">arXiv:2108.01507</a><span class="pub-themes" title="Research themes">Phase-field models in biology</span></p>
+    </li>
+  </ol>
+</section>
+<section class="pub-group" data-group="thesis">
+  <h3>Thesis</h3>
+  <ol class="pub-list">
+    <li class="pub" id="pub-trautwein_thesis_2024" data-themes="bio visco">
+      <span class="pub-num">[1]</span>
+      <p class="pub-title">Viscoelastic Phase-Field Models for Tumour Growth: Modelling, Analysis and Numerics</p>
+      <p class="pub-authors"><strong class="me">D. Trautwein</strong></p>
+      <p class="pub-venue">Ph.D. Thesis, University of Regensburg, 2024</p>
+      <p class="pub-meta"><a class="pub-link" href="https://doi.org/10.5283/epub.59630">DOI</a><span class="pub-themes" title="Research themes">Phase-field models in biology, Viscoelastic fluids</span></p>
+    </li>
+  </ol>
+</section>
+<!-- PUBLICATIONS:END -->
+    </div>
+  </section>
+
+  <section class="section wrap" id="funding" aria-labelledby="funding-h">
+    <h2 id="funding-h">Funding &amp; awards</h2>
+    <div class="section-body">
+      <h3>Research funding</h3>
+      <ul class="dated-list">
+        <li><span class="date">2026</span> DFG Walter Benjamin Programme, 24-month research project in collaboration with the University of Oxford and TU Munich.</li>
+        <li><span class="date">2026</span> DAAD conference travel grant for a research talk at CIRM, Luminy.</li>
+        <li><span class="date">2025</span> Postdoctoral start-up grant of the DFG Research Training Group 2339 IntComSin (3 months).</li>
+      </ul>
+
+      <h3>Honours</h3>
+      <ul class="dated-list">
+        <li><span class="date">2026</span> Teaching Award ("Preis für gute Lehre"), Faculty of Mathematics, University of Regensburg.</li>
+        <li><span class="date">2025</span> Junior Fellowship of the Swedish Research Council for the programme “Interfaces and Unfitted Discretization Methods” at Institut Mittag-Leffler.</li>
+        <li><span class="date">2024, 2026</span> Oberwolfach Leibniz Graduate Student.</li>
+        <li><span class="date">2024</span> Topical speaker, section “Interfacial Flows”, GAMM Annual Meeting, Magdeburg.</li>
+        <li><span class="date">2022</span> John Butcher Prize in Numerical Analysis, SciCADE 2022, Reykjavík.</li>
+        <li><span class="date">2015–2020</span> Scholarship of the Max Weber Programme, Elite Network of Bavaria.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap" id="teaching" aria-labelledby="teaching-h">
+    <h2 id="teaching-h">Teaching</h2>
+    <div class="section-body">
+      <h3>FAU Erlangen-Nürnberg, winter 2026/27</h3>
+      <ul class="course-items">
+        <li><span class="course">Numerics I</span> <span class="course-meta">Lecture, 4 h/week</span></li>
+        <li><span class="course">Mathematical Modelling</span> <span class="course-meta">Practical seminar, 2 h/week</span></li>
+        <li><span class="course">Simulation of PDEs</span> <span class="course-meta">Seminar, 2 h/week, designed by me</span></li>
+      </ul>
+
+      <h3>University of Regensburg, 2020–2026</h3>
+      <ul class="course-items">
+        <li><span class="course">Tutorials and programming courses in</span> <span class="course-meta">numerics, optimisation, analysis, PDEs</span></li>
+        <li><span class="course">Organisation of tutorials,</span> <span class="course-meta">including training of student tutors</span></li>
+        <li><span class="course">Seminars: </span> <span class="course-meta">Co-organiser of 10 seminars</span></li>
+      </ul>
+
+      <details class="course-list">
+        <summary>All courses by term</summary>
+        <table>
+          <tbody>
+            <tr><th scope="row">Summer 2026</th><td>Mathematical Modelling (teaching assistant); thesis seminar</td></tr>
+            <tr><th scope="row">Winter 2025/26</th><td>Numerics I (programming course); thesis seminar</td></tr>
+            <tr><th scope="row">Summer 2025</th><td>Partial Differential Equations III (teaching assistant); thesis seminar</td></tr>
+            <tr><th scope="row">Winter 2024/25</th><td>Numerics I (organisation of tutorials and tutor training, programming course); thesis seminar</td></tr>
+            <tr><th scope="row">Summer 2024</th><td>Analysis II for Physicists (central tutorial); thesis seminar</td></tr>
+            <tr><th scope="row">Winter 2023/24</th><td>Numerics I (programming course); undergraduate seminar</td></tr>
+            <tr><th scope="row">Summer 2023</th><td>Numerics II (teaching assistant); undergraduate seminar</td></tr>
+            <tr><th scope="row">Winter 2022/23</th><td>Undergraduate seminar</td></tr>
+            <tr><th scope="row">Summer 2022</th><td>Optimization II (teaching assistant); thesis seminar</td></tr>
+            <tr><th scope="row">Winter 2021/22</th><td>Numerics I (programming course); Optimization I (teaching assistant)</td></tr>
+            <tr><th scope="row">Summer 2021</th><td>Analysis II for Physicists (central tutorial); undergraduate seminar</td></tr>
+            <tr><th scope="row">Winter 2020/21</th><td>Numerics I (programming course); Numerics in Continuum Mechanics II (teaching assistant)</td></tr>
+            <tr><th scope="row">Summer 2020</th><td>Numerics in Continuum Mechanics I (teaching assistant)</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <h3>Recognition</h3>
+      <ul class="dated-list">
+        <li><span class="date">2026</span> 2nd place in the student evaluation at FAU for the lecture Numerics I, winter 2026/27: score 1.57 (1 = best) in the ranking of compulsory and elective compulsory courses with 20–39 questionnaires, Mathematics and Data Science</li>
+        <li><span class="date">2026</span> Teaching Award ("Preis für gute Lehre"), Faculty of Mathematics, University of Regensburg</li>
+        <li><span class="date">2026</span> 1st place in the student evaluation of tutorials at Regensburg, summer 2026: score 1.2 (1 = best) for Mathematical Modelling</li>
+      </ul>
+
+      <h3>Supervision</h3>
+      <p>Scientific co-supervision of 6 Bachelor's and 2 Master's theses.</p>
+      
+    </div>
+  </section>
+
+  <section class="section wrap" id="activities" aria-labelledby="activities-h">
+    <h2 id="activities-h">Research activities</h2>
+    <div class="section-body">
+      <h3>Upcoming</h3>
+      <ul class="dated-list">
+        <li><span class="date">Mar 2027</span> Talk at the workshop <a href="https://conferences.cirm-math.fr/3748.html">Regularity, effective behavior and asymptotic flows for models of fluid mechanics</a>, CIRM, Luminy, France, supported by a DAAD conference travel grant.</li> 
+        <li><span class="date">Feb 2027</span> Final conference <a href="https://www.math.fau.de/intcomsin2027/">International Conference on the Mathematics of Interfaces, Complex Structures, and Singular Limits</a> of the <a href="https://intcomsin.de/">RTG 2339 IntComSin</a>, FAU Erlangen-Nürnberg.</li> 
+        
+      </ul>
+
+      <h3>Selected talks</h3>
+      <ul class="dated-list">
+        <li><span class="date">2026</span> Workshop <a href="https://www.esi.ac.at/events/e605/">Mathematical Analysis of Interfaces in Cell Biology</a>, Erwin Schrödinger Institute (ESI), Vienna, Austria.</li>
+        <li><span class="date">2026</span> <a href="https://www.mechanik.tu-darmstadt.de/forschung_mech/multimix_2026/MULTIMIX_2026.de.jsp">MULTIMIX workshop</a>, Mainz (invited).</li>
+        <li><span class="date">2026</span> GAMM workshop “Interfacial and Multiphase Flow”, Darmstadt (invited).</li>
+        <li><span class="date">2026</span> Free Boundary Problems 2026, Berlin (talks in two minisymposia).</li>
+        <li><span class="date">2026</span> AIMS Conference 2026, Athens (talks in two special sessions).</li>
+        <li><span class="date">2026</span> Oberwolfach Workshop 2606 “Numerical Analysis for Geometric and Nonlinear PDEs”.</li>
+        <li><span class="date">2024</span> Free Boundary Problems 2024, João Pessoa, Brazil.</li>
+        <li><span class="date">2024</span> GAMM Annual Meeting, Magdeburg (topical speaker).</li>
+        <li><span class="date">2024</span> Oberwolfach Workshop 2407 “Interfaces, Free Boundaries and Geometric PDEs”.</li>
+        <li><span class="date">2023</span> ENUMATH 2023, Lisbon, and ICIAM 2023, Tokyo.</li>
+        <li><span class="date">2022</span> SciCADE 2022, Reykjavík (prize talk, John Butcher Prize).</li>
+      </ul>
+
+      <h3>Organised minisymposia</h3>
+      <ul class="dated-list">
+        <li><span class="date">2026</span> “Advances in Implicit and Unfitted Geometry Discretisation Methods”, SciCADE 2026, Edinburgh (with N.&nbsp;Berre, B.&nbsp;Crippa and F.&nbsp;Heimann).</li>
+        <li><span class="date">2025</span> “Modelling and Stable Approximation Methods for Mixtures and Complex Fluids”, ENUMATH 2025, Heidelberg (with A.&nbsp;Brunk).</li>
+      </ul>
+
+      <h3>Research visits and stays</h3>
+      <ul class="dated-list">
+        <li><span class="date">2026</span> WIAS Berlin, one week (T.&nbsp;Eiter, R.&nbsp;Lasarzik, D.&nbsp;Peschka).</li>
+        <li><span class="date">2026</span> Short visits to TU Munich (B.&nbsp;Wohlmuth) and FAU Erlangen-Nürnberg (A.&nbsp;Brunk).</li>
+        <li><span class="date">2025</span> Institut Mittag-Leffler, Sweden, nearly two months.</li>
+        <li><span class="date">2025</span> University of Oxford, two weeks (E.&nbsp;Süli).</li>
+        <li><span class="date">2024</span> TU Bergakademie Freiberg, one week (S.&nbsp;Aland).</li>
+      </ul>
+
+      <h3>Refereeing</h3>
+      <p>Regular referee for international journals, including Numerische Mathematik, SIAM Journal on Scientific Computing, IMA Journal of Numerical Analysis and Journal of Differential Equations.</p>
+
+      <h3>Memberships</h3>
+      <p>GAMM Activity Group “Interfacial and Multiphase Flow” (since 2026), EMS Topical Activity Group “Mixtures” (since 2025).</p>
+      
+    </div>
+  </section>
+
+  <section class="section wrap" id="career" aria-labelledby="career-h">
+    <h2 id="career-h">Career</h2>
+    <div class="section-body">
+      <ol class="timeline">
+        <li><span class="date">2026–today</span> <div><strong>Interim Professor of Numerical Mathematics (W2)</strong><br>FAU Erlangen-Nürnberg</div></li>
+        <li><span class="date">2024–today</span> <div><strong>Postdoctoral researcher</strong><br>University of Regensburg, group of <a href="https://www.uni-regensburg.de/mathematik/prof-dr-harald-garcke">H.&nbsp;Garcke</a><br>On leave since October 2026</div></li>
+        <li><span class="date">2020–2024</span> <div><strong>Dr. rer. nat. in Mathematics</strong><br>University of Regensburg; referees H.&nbsp;Garcke and E.&nbsp;Süli (Oxford)<br><a href="#pub-trautwein_thesis_2024">Thesis: Viscoelastic Phase-Field Models for Tumour Growth</a></div></li>
+        <li><span class="date">2018–2020</span> <div><strong>M.Sc. Computational Science</strong><br>University of Regensburg</div></li>
+        <li><span class="date">2015–2018</span> <div><strong>B.Sc. Computational Science</strong><br>University of Regensburg</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <div class="section-body">
+      <address>
+        Department of Mathematics<br>
+        University of Regensburg<br>
+        Universitätsstraße 31<br>
+        93053 Regensburg, Germany<br>
+        <a href="mailto:dennis.trautwein@ur.de">dennis.trautwein@ur.de</a>
+      </address>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Last updated <!-- UPDATED:START -->
+December 2026
+<!-- UPDATED:END --></p>
+    <p><a href="legal.html">Impressum &amp; Privacy</a></p>
+  </div>
+</footer>
+
+<script>
+/* ---------------------------------------------------------------- Publikationsfilter */
+(function () {
+  const buttons = document.querySelectorAll('.pub-filter button');
+  const pubs = document.querySelectorAll('.pub');
+  const groups = document.querySelectorAll('.pub-group');
+  const shown = document.getElementById('pub-shown');
+
+  function apply(filter) {
+    let n = 0;
+    pubs.forEach(p => {
+      const ok = filter === 'all' || p.dataset.themes.split(' ').includes(filter);
+      p.hidden = !ok;
+      if (ok) n++;
+    });
+    groups.forEach(g => { g.hidden = !g.querySelector('.pub:not([hidden])'); });
+    if (shown) shown.textContent = n;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+  }
+  buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
+
+  // Sprung zu einer Publikation (z.B. aus "Key papers"): Filter zurücksetzen, Eintrag markieren
+  function reveal() {
+    const id = location.hash.slice(1);
+    if (!id.startsWith('pub-')) return;
+    const el = document.getElementById(id);
+    if (el && el.hidden) { apply('all'); el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', reveal);
+  reveal();
+})();
+
+/* ---------------------------------------------------------------- Cahn–Hilliard im Kopfbereich
+   c_t = Δμ,  μ = c³ − c − κΔc  auf einem periodischen 128×128-Gitter,
+   explizites Euler-Verfahren mit Fünf-Punkte-Laplace (h = 1).            */
+(function () {
+  const canvas = document.getElementById('ch-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const N = 128, KAPPA = 2.0, DT = 0.01, MEAN = -0.15, T_END = 400;
+  const STEPS_PER_FRAME = 60;
+  const c = new Float32Array(N * N), lap = new Float32Array(N * N), mu = new Float32Array(N * N);
+  const up = new Int32Array(N), dn = new Int32Array(N);
+  for (let i = 0; i < N; i++) { up[i] = ((i - 1 + N) % N); dn[i] = ((i + 1) % N); }
+  const img = ctx.createImageData(N, N);
+  const timeEl = document.getElementById('ch-time');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let t = 0, running = false, visible = true, raf = null, colA, colB;
+
+  function readColors() {
+    const s = getComputedStyle(document.documentElement);
+    const hex = v => { v = s.getPropertyValue(v).trim().replace('#', '');
+      return [0, 2, 4].map(k => parseInt(v.slice(k, k + 2), 16)); };
+    colA = hex('--phase-a'); colB = hex('--phase-b');
+  }
+
+  function laplace(src, dst) {
+    for (let y = 0; y < N; y++) {
+      const r = y * N, ru = up[y] * N, rd = dn[y] * N;
+      for (let x = 0; x < N; x++) {
+        dst[r + x] = src[r + up[x]] + src[r + dn[x]] + src[ru + x] + src[rd + x] - 4 * src[r + x];
+      }
+    }
+  }
+
+  function step() {
+    laplace(c, lap);
+    for (let i = 0; i < N * N; i++) { const v = c[i]; mu[i] = v * v * v - v - KAPPA * lap[i]; }
+    laplace(mu, lap);
+    for (let i = 0; i < N * N; i++) c[i] += DT * lap[i];
+    t += DT;
+  }
+
+  function draw() {
+    const d = img.data;
+    for (let i = 0; i < N * N; i++) {
+      let s = (c[i] + 1) / 2; s = s < 0 ? 0 : s > 1 ? 1 : s;
+      s = s * s * (3 - 2 * s);
+      const k = i * 4;
+      d[k] = colB[0] + (colA[0] - colB[0]) * s;
+      d[k + 1] = colB[1] + (colA[1] - colB[1]) * s;
+      d[k + 2] = colB[2] + (colA[2] - colB[2]) * s;
+      d[k + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    timeEl.textContent = 't = ' + Math.round(t);
+  }
+
+  function init() {
+    // Anfangsdaten: zufällige Überlagerung der am schnellsten wachsenden Fourier-Moden
+    // (Ende der linearen Phase), damit die Entmischung sofort sichtbar ist.
+    const M = 40, q = N / (2 * Math.PI) * Math.sqrt((1 - 3 * MEAN * MEAN) / (2 * KAPPA));
+    const amp = 0.5 * Math.sqrt(2 / M);
+    c.fill(MEAN);
+    for (let m = 0; m < M; m++) {
+      const a = 2 * Math.PI * Math.random(), r = q * (0.8 + 0.4 * Math.random());
+      const kx = Math.round(r * Math.cos(a)), ky = Math.round(r * Math.sin(a));
+      if (kx === 0 && ky === 0) continue;   // Mittelwert (Masse) bleibt exakt MEAN
+      const ph = 2 * Math.PI * Math.random();
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+        c[y * N + x] += amp * Math.cos(2 * Math.PI * (kx * x + ky * y) / N + ph);
+    }
+    t = 0;
+  }
+
+  function frame() {
+    raf = null;
+    if (!running) return;
+    if (visible) {
+      for (let k = 0; k < STEPS_PER_FRAME && t < T_END; k++) step();
+      draw();
+    }
+    if (t >= T_END) { running = false; return; }
+    raf = requestAnimationFrame(frame);
+  }
+
+  // Bei "reduzierter Bewegung": in Blöcken rechnen und nur das Endbild zeigen
+  function runStill() {
+    function chunk() {
+      for (let k = 0; k < 600 && t < 150; k++) step();
+      if (t < 150) setTimeout(chunk, 0); else draw();
+    }
+    chunk();
+  }
+
+  function start() {
+    readColors(); init();
+    if (raf) cancelAnimationFrame(raf);
+    if (reduce.matches) { running = false; draw(); runStill(); return; }
+    running = true; draw(); raf = requestAnimationFrame(frame);
+  }
+
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); draw(); });
+  document.getElementById('ch-restart').addEventListener('click', start);
+  start();
+})();
+</script>
+</body>
+</html>
