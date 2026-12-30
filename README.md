@@ -15,3 +15,4 @@ To add a publication, add an entry to `own-bib.bib` and run `python3 make_pubs.p
 
 The research images are subject to the sources and licences given in their captions.
 The fonts are licensed under the SIL Open Font License (see `fonts/`).
+
